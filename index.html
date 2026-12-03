@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Smart IoT Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&family=Noto+Sans+Thai:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><b>S</b> SMART IOT</div>
+    <nav>
+      <a class="active" href="#top"><i><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg></i>Dashboard</a>
+      <a href="#control"><i><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M11 2h2v10h-2zM7 4.6 8 6.3a7 7 0 1 0 8 0l1-1.7A9 9 0 1 1 7 4.6z"/></svg></i>ควบคุม LED</a>
+      <a href="#charts"><i><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M4 12h4v9H4zM10 3h4v18h-4zM16 8h4v13h-4z"/></svg></i>กราฟ</a>
+      <a href="#devices"><i><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M3 5h18v4H3zM3 11h18v4H3zM3 17h18v3H3z"/></svg></i>Tables</a>
+      <p class="label">DEVICE PAGES</p>
+      <a href="#control"><i><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2zM9 19h6v3H9z"/></svg></i>LED 1 / LED 2</a>
+      <a href="#charts"><i><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M10 4a2 2 0 0 1 4 0v9.3a5 5 0 1 1-4 0z"/></svg></i>Temperature</a>
+      <a href="#top"><i><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M12 2s7 8 7 13a7 7 0 0 1-14 0c0-5 7-13 7-13z"/></svg></i>Humidity</a>
+    </nav>
+    <div class="help"><i>?</i><strong>Need help?</strong><small>ดูคู่มือ Blynk</small>
+      <a href="https://docs.blynk.io" target="_blank" rel="noopener noreferrer">DOCUMENTATION</a></div>
+  </aside>
+
+  <main id="top">
+    <header>
+      <div><small>Pages / <span>Dashboard</span></small><h1>Dashboard</h1></div>
+      <div class="tools"><input id="search" type="search" placeholder="Type here..." aria-label="ค้นหาในตาราง"><div class="conn"><span id="dot" class="dot"></span><span id="conn">กำลังเชื่อมต่อ...</span></div></div>
+    </header>
+
+    <section class="stats">
+      <article class="card stat"><div><small>Temperature</small><b id="sTemp">--</b></div><i><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M10 4a2 2 0 0 1 4 0v9.3a5 5 0 1 1-4 0z"/></svg></i></article>
+      <article class="card stat"><div><small>Humidity</small><b id="sHum">--</b></div><i><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M12 2s7 8 7 13a7 7 0 0 1-14 0c0-5 7-13 7-13z"/></svg></i></article>
+      <article class="card stat"><div><small>LED 1</small><b id="sLed1">--</b></div><i><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2zM9 19h6v3H9z"/></svg></i></article>
+      <article class="card stat"><div><small>LED 2</small><b id="sLed2">--</b></div><i><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2zM9 19h6v3H9z"/></svg></i></article>
+    </section>
+
+    <section class="row2">
+      <article class="card welcome">
+        <small>Welcome back,</small>
+        <h2>Smart Home</h2>
+        <p>ยินดีต้อนรับ<br>ดูและควบคุมอุปกรณ์</p>
+        <small>อัปเดตล่าสุด: <span id="updated">--</span></small>
+        <svg class="jelly" viewBox="0 0 240 230" aria-hidden="true">
+          <defs><radialGradient id="bell" cx=".5" cy=".25" r=".8"><stop offset="0" stop-color="#b9a8ff" stop-opacity=".95"/><stop offset=".55" stop-color="#5b3df0" stop-opacity=".75"/><stop offset="1" stop-color="#2411a8" stop-opacity=".25"/></radialGradient></defs>
+          <g fill="none" stroke="#7d63ff" stroke-width="2" stroke-linecap="round" opacity=".7"><path d="M60 100 C42 135 82 155 70 185"/><path d="M80 100 C62 135 102 155 72 200"/><path d="M98 100 C80 135 120 155 116 215"/><path d="M118 100 C100 135 140 155 120 195"/><path d="M136 100 C118 135 158 155 166 220"/><path d="M155 100 C137 135 177 155 171 190"/><path d="M172 100 C154 135 194 155 210 175"/></g>
+          <path d="M22 100C25 42 68 14 120 14s95 30 98 84c-22 14-34-6-50 4s-30 12-48 0-32 8-48 0-30 10-50-2z" fill="url(#bell)"/>
+          <path d="M28 98c40 16 140 16 184-2" fill="none" stroke="#d8ccff" stroke-width="2" stroke-dasharray="2 5"/>
+          <g fill="none" stroke="#c4b5ff" opacity=".4"><path d="M120 20C95 35 75 65 70 95M120 20c25 15 45 45 50 75M120 20v80"/></g>
+        </svg>
+      </article>
+
+      <article class="card center">
+        <h3>Humidity Rate</h3><small>ความชื้นในอากาศ (V0)</small>
+        <svg viewBox="0 0 200 120" class="gauge">
+          <path class="track" pathLength="100" d="M20 105 A80 80 0 0 1 180 105"/>
+          <path id="gHum" class="arc blue" pathLength="100" d="M20 105 A80 80 0 0 1 180 105"/>
+        </svg>
+        <i class="face">☺</i>
+        <div class="reading"><span>0%</span><b id="hum">--</b><span>100%</span></div>
+      </article>
+
+      <article class="card" id="control">
+        <h3>Device Control</h3><small>กดเพื่อเปิด/ปิด</small>
+        <div class="control">
+          <div class="switches">
+            <label class="sub">LED 1 <small>V2</small><input type="checkbox" id="led1" disabled><span></span></label>
+            <label class="sub">LED 2 <small>V3</small><input type="checkbox" id="led2" disabled><span></span></label>
+          </div>
+          <div class="ring">
+            <svg viewBox="0 0 120 120">
+              <circle class="track" cx="60" cy="60" r="50" pathLength="100"/>
+              <circle id="gTemp" class="arc green" cx="60" cy="60" r="50" pathLength="100"/>
+            </svg>
+            <div><small>Temp</small><b id="temp">--</b><small>°C (V1)</small></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="row3" id="charts">
+      <article class="card">
+        <h3>Sensor overview</h3>
+        <small><em class="k-temp">● Temperature (°C)</em> &nbsp; <em class="k-hum">● Humidity (%)</em></small>
+        <svg id="line" viewBox="0 0 600 220" role="img" aria-label="กราฟอุณหภูมิและความชื้น"></svg>
+      </article>
+      <article class="card">
+        <div class="bars"><svg id="bars" viewBox="0 0 300 130" role="img" aria-label="กราฟแท่งอุณหภูมิ"></svg></div>
+        <h3>Active Sensors</h3><small>ค่าปัจจุบันจาก Blynk</small>
+        <div class="summary"><div><small><i><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M10 4a2 2 0 0 1 4 0v9.3a5 5 0 1 1-4 0z"/></svg></i>Temp</small><b id="mtemp">--</b><progress id="ptemp" max="60" value="0"></progress></div><div><small><i><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M12 2s7 8 7 13a7 7 0 0 1-14 0c0-5 7-13 7-13z"/></svg></i>Humid</small><b id="mhum">--</b><progress id="phum" max="100" value="0"></progress></div><div><small><i><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2zM9 19h6v3H9z"/></svg></i>LED 1</small><b id="mled1">--</b><progress id="pled1" max="1" value="0"></progress></div><div><small><i><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2zM9 19h6v3H9z"/></svg></i>LED 2</small><b id="mled2">--</b><progress id="pled2" max="1" value="0"></progress></div></div>
+      </article>
+    </section>
+
+    <section class="row4" id="devices">
+      <article class="card">
+        <h3>Projects</h3><small>ข้อมูลจาก Blynk Cloud</small>
+        <table>
+          <thead><tr><th>ชื่อ</th><th>Pin</th><th>ค่า</th><th>Completion</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </article>
+      <article class="card">
+        <h3>Events overview</h3><small>เหตุการณ์ตั้งแต่เปิดหน้านี้</small>
+        <ul id="log"></ul>
+      </article>
+    </section>
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
